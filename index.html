@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0a">
+  <title>Basement Escape</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell" aria-label="Basement Escape game">
+    <canvas id="game" aria-label="A dark basement. Move with WASD or the arrow keys."></canvas>
+    <header class="hud">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><h1>Basement Escape</h1><p>THE HOUSE BELOW</p></div></div>
+      <div class="objective"><span class="status-dot"></span><span id="objective">Find a way out</span></div>
+    </header>
+    <div class="controls"><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span><span class="or">or</span><span class="key wide">↑</span><span class="key">←</span><span class="key">↓</span><span class="key">→</span><span class="control-label">MOVE</span></div>
+    <div class="hint" id="hint" aria-live="polite">Something is waiting in the dark.</div>
+    <div class="vignette" aria-hidden="true"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

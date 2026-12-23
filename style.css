@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap');
+:root { color-scheme: dark; font-family: 'DM Mono', monospace; background: #080909; color: #d4d0c5; }
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { background: radial-gradient(ellipse at 50% 55%, #171817 0, #090a0a 70%); }
+.game-shell { position: relative; width: 100%; height: 100%; min-height: 360px; overflow: hidden; background: #101211; }
+canvas { display: block; width: 100%; height: 100%; }
+.hud { position: absolute; z-index: 2; top: clamp(20px, 4vh, 42px); left: clamp(22px, 4vw, 62px); right: clamp(22px, 4vw, 62px); display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+.brand { display: flex; gap: 13px; align-items: center; }
+.brand-mark { color: #ac7c52; font-size: 23px; text-shadow: 0 0 18px #a76b42; }
+h1 { margin: 0; color: #e2ded3; font: 600 clamp(25px, 3vw, 39px)/.95 'Cormorant Garamond', Georgia, serif; letter-spacing: .035em; text-shadow: 0 2px 14px #000; }
+.brand p { margin: 8px 0 0; color: #938b7e; font-size: 9px; letter-spacing: .32em; }
+.objective { display: flex; gap: 10px; align-items: center; padding: 11px 14px; border: 1px solid #d0c5ad24; background: #0809098a; color: #b9b2a5; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: #b26f49; box-shadow: 0 0 10px #ba724d; animation: pulse 2s infinite; }
+.controls { position: absolute; z-index: 2; left: clamp(22px, 4vw, 62px); bottom: clamp(22px, 4vh, 42px); display: flex; gap: 5px; align-items: center; opacity: .76; }
+.key { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #d3c8b342; border-bottom-width: 2px; border-radius: 3px; background: #161817b8; color: #d5cbbb; font-size: 10px; }
+.key.wide { margin-left: 6px; }.or { margin: 0 2px; color: #817d73; font-size: 9px; }.control-label { margin-left: 8px; color: #a7a092; font-size: 9px; letter-spacing: .2em; }
+.hint { position: absolute; z-index: 2; right: clamp(22px, 4vw, 62px); bottom: clamp(22px, 4vh, 42px); color: #a29a8b; font: italic 16px 'Cormorant Garamond', Georgia, serif; letter-spacing: .04em; text-shadow: 0 2px 8px #000; transition: opacity .4s; }
+.vignette { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 38%, #0007 100%), linear-gradient(180deg, #08090938, transparent 22%, transparent 78%, #08090980); }
+@keyframes pulse { 50% { opacity: .45; box-shadow: 0 0 4px #ba724d; } }
+@media (max-width: 600px) { .objective { font-size: 8px; padding: 9px; } .hint { display: none; } .controls { gap: 3px; }.key { width: 22px; height: 22px; } }

@@ -4,10 +4,48 @@
   const ctx = canvas.getContext('2d');
   const hint = document.querySelector('#hint');
   const objective = document.querySelector('#objective');
+  const menu = document.querySelector('#main-menu');
+  const panel = document.querySelector('#menu-panel');
+  const panelTitle = document.querySelector('#panel-title');
+  const panelBody = document.querySelector('#panel-body');
+  const panelKicker = document.querySelector('#panel-kicker');
+  let soundEnabled = true, audioContext = null, masterGain = null, musicStarted = false;
   const keys = new Set();
   const player = { x: 0, y: 0, radius: 11, speed: 190, facing: 1 };
   let width = 0, height = 0, scale = 1, lastTime = 0, time = 0;
   const rand = (n) => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+  // A quiet, original ambient drone; Web Audio starts only after a menu gesture.
+  function startMusic() {
+    if (!soundEnabled || musicStarted) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    audioContext = audioContext || new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    masterGain = audioContext.createGain(); masterGain.gain.value = .0001; masterGain.connect(audioContext.destination);
+    const now = audioContext.currentTime;
+    masterGain.gain.setTargetAtTime(.13, now, 2.2);
+    [55, 55.8, 82.4].forEach((frequency, i) => {
+      const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+      oscillator.type = i === 2 ? 'sine' : 'triangle'; oscillator.frequency.value = frequency;
+      gain.gain.value = i === 2 ? .13 : .24; oscillator.connect(gain); gain.connect(masterGain); oscillator.start();
+    });
+    const noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 2, audioContext.sampleRate);
+    const data = noiseBuffer.getChannelData(0); for (let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*.035;
+    const noise = audioContext.createBufferSource(), filter = audioContext.createBiquadFilter(), noiseGain = audioContext.createGain();
+    noise.buffer=noiseBuffer;noise.loop=true;filter.type='lowpass';filter.frequency.value=170;noiseGain.gain.value=.16;
+    noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(masterGain);noise.start();musicStarted=true;
+  }
+  function showPanel(kicker,title,content) { panelKicker.textContent=kicker;panelTitle.textContent=title;panelBody.innerHTML=content;panel.hidden=false; }
+  function closePanel() { panel.hidden=true; }
+
+  document.querySelector('#play-button').addEventListener('click',()=>{startMusic();closePanel();menu.classList.add('leaving');setTimeout(()=>menu.hidden=true,750);});
+  document.querySelector('#levels-button').addEventListener('click',()=>{startMusic();showPanel('CHOOSE YOUR DESCENT','LEVEL SELECTION','<div class="level-list"><button class="level-option selected" data-level="1"><span>01 &nbsp; THE BASEMENT</span><small>AVAILABLE</small></button><button class="level-option" data-level="2"><span>02 &nbsp; THE FLOODED WING</span><small>LOCKED</small></button><button class="level-option" data-level="3"><span>03 &nbsp; BELOW THE HOUSE</span><small>LOCKED</small></button></div>');});
+  document.querySelector('#instructions-button').addEventListener('click',()=>{startMusic();showPanel('BEFORE YOU BEGIN','INSTRUCTIONS','<div class="panel-copy">Use <strong>W A S D</strong> or the <strong>arrow keys</strong> to move through the basement. Search the room for a way out. The door is locked… for now.<br><br>Keep moving. You are not alone down here.</div>');});
+  document.querySelector('#sound-button').addEventListener('click',()=>{soundEnabled=!soundEnabled;document.querySelector('#sound-state').textContent=soundEnabled?'ON':'OFF';if(soundEnabled){startMusic();if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(.13,audioContext.currentTime,.25);}else if(masterGain&&audioContext)masterGain.gain.setTargetAtTime(.0001,audioContext.currentTime,.2);});
+  document.querySelector('#exit-button').addEventListener('click',()=>{startMusic();showPanel('LEAVING SO SOON?','EXIT GAME','<div class="panel-copy">The basement door is still locked. Close this browser tab to leave the game.<br><br><button class="level-option" id="stay-button"><span>STAY IN THE BASEMENT</span><small>RETURN</small></button></div>');});
+  document.querySelector('#panel-close').addEventListener('click',closePanel);
+  panel.addEventListener('click',e=>{if(e.target.closest('#stay-button'))closePanel();const level=e.target.closest('[data-level]');if(level){document.querySelectorAll('.level-option[data-level]').forEach(item=>item.classList.remove('selected'));level.classList.add('selected');if(level.dataset.level!=='1'){level.querySelector('small').textContent='COMING SOON';}}});
 
   function resize() {
     const rect = canvas.getBoundingClientRect();

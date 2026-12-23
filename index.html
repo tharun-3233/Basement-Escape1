@@ -10,6 +10,27 @@
 <body>
   <main class="game-shell" aria-label="Basement Escape game">
     <canvas id="game" aria-label="A dark basement. Move with WASD or the arrow keys."></canvas>
+    <section class="main-menu" id="main-menu" aria-label="Main menu">
+      <div class="menu-backdrop"></div>
+      <div class="menu-content">
+        <div class="menu-eyebrow"><span></span> THERE IS NO WAY BACK <span></span></div>
+        <h2>BASEMENT<br><em>ESCAPE</em></h2>
+        <p class="menu-subtitle">Something below has been waiting.</p>
+        <nav class="menu-actions" aria-label="Game menu">
+          <button class="menu-button primary" id="play-button"><span>01</span> PLAY GAME <b>→</b></button>
+          <button class="menu-button" id="levels-button"><span>02</span> LEVEL SELECTION <b>→</b></button>
+          <button class="menu-button" id="instructions-button"><span>03</span> INSTRUCTIONS <b>→</b></button>
+          <button class="menu-button" id="sound-button"><span>04</span> SOUND <b id="sound-state">ON</b></button>
+          <button class="menu-button exit-button" id="exit-button"><span>05</span> EXIT <b>×</b></button>
+        </nav>
+        <p class="menu-footnote">USE HEADPHONES FOR THE FULL EXPERIENCE</p>
+      </div>
+      <div class="menu-panel" id="menu-panel" hidden>
+        <button class="panel-close" id="panel-close" aria-label="Close panel">×</button>
+        <div class="panel-kicker" id="panel-kicker"></div><h3 id="panel-title"></h3><div id="panel-body"></div>
+      </div>
+      <div class="menu-footer"><span>AN INTERACTIVE NIGHTMARE</span><span>EST. 03:17 AM</span></div>
+    </section>
     <header class="hud">
       <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><h1>Basement Escape</h1><p>THE HOUSE BELOW</p></div></div>
       <div class="objective"><span class="status-dot"></span><span id="objective">Find a way out</span></div>
